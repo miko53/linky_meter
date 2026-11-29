@@ -23,12 +23,19 @@ authentication_cookie = ENV['LINKY_COOKIE_INTERNAL_AUTH_ID']
 # dateTo = ENV['DATE_TO']
 LOG = (ENV['DEBUG'] === 'true')
 
-linky = Linky::LinkyMeter.new(LOG)
-linky.connect(username, password, authentication_cookie)
+begin
+  linky = Linky::LinkyMeter.new(LOG)
+  linky.connect(username, password, authentication_cookie)
 
-result = linky.get(DateTime.new(2024, 04, 15), DateTime.new(2024, 04, 17), Linky::LinkyMeter::BY_DAY)
+  result = linky.get(DateTime.new(2024, 04, 15), DateTime.new(2024, 04, 17), Linky::LinkyMeter::BY_DAY)
 
-# Not need to pass date to linky_meter because enedis will give every date what they have in stock (~3y)
-#result = linky.get(DateTime.iso8601(dateFrom), DateTime.iso8601(dateTo), Linky::LinkyMeter::BY_DAY)
+  # Not need to pass date to linky_meter because enedis will give every date what they have in stock (~3y)
+  #result = linky.get(DateTime.iso8601(dateFrom), DateTime.iso8601(dateTo), Linky::LinkyMeter::BY_DAY)
 
-puts JSON.generate(result)
+  puts JSON.generate(result)
+rescue StandardError => e
+  # Print a JSON error instead of an empty body, so the caller knows Enedis answered and does not retry
+  warn e.full_message
+  puts JSON.generate({ error: e.message })
+  exit 1
+end

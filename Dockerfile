@@ -27,6 +27,9 @@ RUN ln -s /home/ruby/app/bin/parser.sh /usr/local/bin/parser \
 RUN ln -s /home/ruby/app/bin/parserPower.sh /usr/local/bin/parserPower \
     && chmod +x /home/ruby/app/bin/parserPower.sh
 
+RUN ln -s /home/ruby/app/bin/parserOffPeak.sh /usr/local/bin/parserOffPeak \
+    && chmod +x /home/ruby/app/bin/parserOffPeak.sh
+
 RUN ln -s /home/ruby/app/bin/server.sh /usr/local/bin/server \
     && chmod +x /home/ruby/app/bin/server.sh
 

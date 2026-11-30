@@ -37,6 +37,9 @@ function handleRequest() {
     "GET /")
       RESPONSE="HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\r\n$(parser)"
       ;;
+    "GET /hc")
+      RESPONSE="HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\r\n$(parserOffPeak)"
+      ;;
     "GET /p")
       RESPONSE="HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\r\n$(parserPower "${DATE_FROM}" "${DATE_TO}")"
       ;;
